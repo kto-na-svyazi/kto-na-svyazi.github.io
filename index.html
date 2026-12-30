@@ -2,48 +2,391 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#fff9f3">
-  <title>Кто на связи — знакомства без лайков, 18+</title>
-  <meta name="description" content="Готовим новую версию чата «Кто на связи». Пока знакомься и общайся по прежнему адресу. Только для совершеннолетних.">
-  <link rel="icon" href="heart.svg">
-  <style>
-    * {box-sizing:border-box}
-    body {
-      margin:0 auto; width:min(1152px,90%); min-height:100vh; min-height:100svh;
-      display:flex; flex-direction:column; color:#242029; background:#fff9f3;
-      font:18px/1.5 "Segoe UI",system-ui,sans-serif;
-    }
-    header {display:flex; align-items:center; gap:10px; padding:30px 0; font-size:22px; font-weight:800; letter-spacing:-.03em}
-    header span {margin-left:auto; font-size:18px; color:#706870; font-weight:600}
-    main {display:grid; grid-template-columns: 45% 55%; align-items:center; margin:auto 0; padding:40px 0 12vh}
-    h1 {margin:0; font-size:clamp(46px,5.8vw,78px); line-height:1.02; letter-spacing:-.04em; font-weight:800}
-    p {color:#60575e; max-width:22em; margin:24px 0 30px; font-size:clamp(17px,1.55vw,21px); text-wrap:pretty}
-    a {display:inline-block; color:white; background:#c4362c; text-decoration:none; font-weight:700; padding:15px 28px; border-radius:14px}
-    a:hover {background:#a22d25}
-    a:focus-visible {outline:3px solid #2343a2; outline-offset:5px}
-    main img {width:100%; height:auto; mix-blend-mode:multiply}
-    @media(max-width:800px){
-      body {width:min(89%,490px)}
-      header {padding:20px 0; font-size:19px}
-      main {display:flex; flex-direction:column; padding:24px 0 36px; gap:36px}
-      article {width:100%}
-      h1 {font-size:clamp(38px,10.8vw,57px)}
-      p {margin:18px 0 22px}
-      a {width:100%; text-align:center}
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>Кто на связи · Закрытый тест</title>
+  <link rel="icon" href="/heart.svg">
+  <link rel="stylesheet" href="/chat.css">
+  <script defer src="/chat.js"></script>
 </head>
 <body>
-  <header><img src="heart.svg" alt="" width="40" height="40">Кто на связи<span>18+</span></header>
-  <main>
-    <article>
-      <h1>Знакомства<br>без лайков.</h1>
-      <p>Скоро здесь откроется новая версия «Кто на связи». А пока заходи в чат по прежнему адресу.</p>
-      <a href="https://kto-na-svyazi.sandboxes.club/">Перейти в чат</a>
-    </article>
-    <img src="hello.webp" width="1296" height="864" alt="Двое знакомятся на скамейке в парке">
+  <header><img src="/heart.svg" alt="" width="36" height="36">Кто на связи
+    <small>Закрытый тест · 18+</small><button hidden id="staffOpen">Управление</button><button hidden id="exit">Выйти</button>
+  </header>
+  <main id="entry">
+    <section><h1>Знакомства<br>без лайков.</h1><img src="/hello.webp" width="1296" height="864" alt=""></section>
+    <form id="login" method="post">
+      <h2>Войти в чат</h2>
+      <p>Вход для участников закрытого теста. Используй только вымышленные данные.</p>
+      <label>Ник<input required id="nick" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Твой ник"></label>
+      <label>Пароль<input required id="password" type="password" autocomplete="current-password" placeholder="Пароль от тестовой анкеты"></label>
+      <button disabled class="action" id="enter">Войти</button>
+      <div class="entryLinks">
+        <button type="button" id="forgot" disabled>Забыли пароль?</button>
+        <button type="button" id="trySignup" aria-haspopup="dialog">Регистрация по приглашению</button>
+      </div>
+      <small class="expiryNotice">После 90 дней без посещений аккаунт, его сообщения и вложения удаляются без восстановления. Чтобы сохранить аккаунт, достаточно зайти в чат. Правило не действует для администрации, модераторов и пользователей с действующим баном.</small>
+      <p role="alert" id="notice"></p>
+      <button type="button" hidden id="leaveBanned">Удалить свой аккаунт</button>
+    </form>
   </main>
+  <footer id="entryDocs" class="docLinks">
+    <button type="button" data-doc="rules" aria-haspopup="dialog">Правила чата</button>
+    <button type="button" data-doc="privacy" aria-haspopup="dialog">Политика конфиденциальности</button>
+  </footer>
+  <dialog id="testSignup" aria-labelledby="signupTitle">
+    <div class="introHead"><h2 id="signupTitle">Регистрация по приглашению</h2><button type="button" class="introClose" aria-label="Закрыть регистрацию">×</button></div>
+    <p>Нужен одноразовый код от администратора. Для закрытого теста используй только вымышленные данные: настоящий адрес, телефон и фото не нужны.</p>
+    <form id="signupPreview" autocomplete="off" method="dialog">
+      <div class="signupPair">
+        <label>Ник<input id="demoNick" required minlength="2" maxlength="24" autocomplete="off" pattern="[A-Za-z0-9_]{2,24}" title="От 2 до 24 символов: латинские буквы, цифры и нижнее подчёркивание" autocapitalize="none" spellcheck="false" placeholder="Например, pilot_27"></label>
+        <label>Возраст<input id="demoAge" type="number" min="18" max="99" required inputmode="numeric" placeholder="18–99"></label>
+      </div>
+      <small>Ник: 2–24 символа, латинские буквы, цифры и знак «_».</small>
+      <label>Одноразовый код<input id="demoInvite" required autocomplete="off" spellcheck="false" placeholder="24 знака от администратора"></label>
+      <label>Пароль<input id="demoPass" type="password" autocomplete="new-password" minlength="10" required placeholder="Не меньше 10 символов"></label>
+      <label>Повтори пароль<input id="demoRepeat" type="password" autocomplete="new-password" required></label>
+      <label class="demoCheck"><input id="demoAdult" type="checkbox" required>Мне есть 18 лет.</label>
+      <div class="demoCheck"><input id="demoRules" type="checkbox" aria-label="Принимаю правила чата" required><span><label for="demoRules">Принимаю</label> <button type="button" data-doc="rules">правила чата</button>.</span></div>
+      <div class="demoCheck"><input id="demoPrivacy" type="checkbox" aria-label="Подтверждаю ознакомление с политикой конфиденциальности" required><span><label for="demoPrivacy">Подтверждаю ознакомление с</label> <button type="button" data-doc="privacy">политикой конфиденциальности</button>.</span></div>
+      <p id="demoError" role="alert"></p>
+      <button class="action" id="checkSignup">Создать аккаунт</button>
+      <small>Код действует один раз. После входа предложу заполнить анкету.</small>
+    </form>
+    <div id="demoSuccess" hidden role="status">
+      <h3>Аккаунт создан</h3>
+      <p>Вход выполнен. Заполни анкету вымышленными данными — это займёт несколько шагов.</p>
+      <button type="button" class="action introClose">Вернуться ко входу</button>
+    </div>
+  </dialog>
+  <dialog id="testDocs" aria-labelledby="docTitle">
+    <div class="introHead"><h2 id="docTitle"></h2><button type="button" class="introClose" aria-label="Закрыть документ">×</button></div>
+    <div id="docBody" tabindex="0">
+      <small>«Кто на связи» · Закрытый тест 18+ · Проект от 30.12.2026</small>
+      <section id="rulesText">
+        <h3>Кто может участвовать</h3>
+        <p>Только совершеннолетние участники закрытого теста. Используй вымышленные сведения и материалы без реальных людей. Не указывай настоящий адрес, телефон, реквизиты, документы и контакты. Не выдавай себя за другого человека или администратора.</p>
+        <h3>Личные границы</h3>
+        <p>Написать можно без лайка и взаимной симпатии, если настройки собеседника позволяют. Прекрати переписку по первой просьбе. Запрещены травля, угрозы, шантаж, преследование, публикация чужих данных и пересылка личных сообщений или файлов без согласия.</p>
+        <h3>Чаты, комнаты и вложения</h3>
+        <p>В общем чате и обычных комнатах нельзя публиковать наготу, порнографию, предложения интима и встреч за вознаграждение. Для взрослых тем есть комнаты с отметкой 18+. Их название и описание видны до входа — оставляй их нейтральными.</p>
+        <p>В комнатах 18+ такие предложения ограничены подтверждёнными анкетами. В ЛС для женских анкет также требуется подтверждение. Отметка анкеты не доказывает личность или возраст. Незаконные услуги, эксплуатация и любые сексуальные материалы с несовершеннолетними запрещены везде.</p>
+        <p>Не отправляй откровенные материалы без согласия. Для теста вложений используй нейтральные файлы без реальных людей. До 10 МБ, видео до 30 секунд. Отключение скачивания не исключает копирования и записи экрана.</p>
+        <h3>Защита от спама</h3>
+        <p>Запрещены рекламные рассылки, торговля наркотиками, мошенничество и запросы паролей, кодов или платёжных данных. Лимиты: 4 сообщения за 10 секунд, 3 новых собеседника за 10 минут. Не повторяй один текст в той же переписке в течение минуты. Ссылки в ЛС доступны друзьям.</p>
+        <h3>Жалобы и обжалование</h3>
+        <p>Пожаловаться можно в меню сообщения или в анкете. Три жалобы разных участников временно скрывают публикацию или анкету до проверки. Модерация может удалить публичное сообщение, запретить писать в общих чатах и комнатах или закрыть доступ к сервису. Чтобы оспорить решение, сообщи администратору свой тестовый ник и время события.</p>
+      </section>
+      <section id="privacyText" hidden>
+        <h3>Где находятся данные</h3>
+        <p>Тестовая база и служба входа Supabase находятся в Ирландии. Не используй реальные анкеты, контакты и изображения людей. Регистрация доступна только по одноразовому приглашению.</p>
+        <h3>Для чего нужны данные</h3>
+        <p>Для входа используются ник, служебный адрес вместо личной почты, хеш пароля и сеансы. Для восстановления хранится хеш одноразового кода. Служба входа может регистрировать IP-адрес и сведения о браузере. В браузере сохраняются сеанс вкладки и настройка звука.</p>
+        <p>Для поиска и общения нужны сведения анкеты, возраст, фото, сообщения, вложения, реакции, связи с друзьями, блокировки, посещения и отметки чтения. Для безопасности обрабатываются жалобы, решения модерации и срабатывания фильтров.</p>
+        <h3>Кто что видит</h3>
+        <p>Анкеты и общий чат видны участникам с учётом блокировок. В настройках под значком щита можно скрыть онлайн и время посещения, убрать анкету из поиска, ограничить ЛС и фото кругом друзей. Скрытие из поиска не скрывает анкету при нажатии на ник. Контакты из специальных полей видят только друзья.</p>
+        <p>ЛС доступны собеседникам, но не защищены сквозным шифрованием. Сервер проверяет текст и подписи на спам. При жалобе модерация получает ник заявителя, причину и текст выбранного сообщения, а не весь диалог. В сводке антиспама текста ЛС нет.</p>
+        <p>Фото и видео обрабатываются на компьютере администратора. Для общего чата и обычных комнат локальная модель проверяет файлы, спорные публикации попадают к модерации. В ЛС и комнатах 18+ эта модель вложения не проверяет. Содержимое комнаты видят и те, кто войдёт позже.</p>
+        <h3>Сроки и удаление</h3>
+        <p>Комната удаляется со всей историей через 14 суток без публикаций. Аккаунт удаляется через 90 суток без посещений, кроме администратора, модераторов и пользователей с действующим баном. Служебные счётчики антиспама очищаются через несколько минут после окончания лимитов, сводки — примерно через сутки.</p>
+        <p>Измени данные в «Моей анкете» или удали аккаунт там же, подтвердив пароль. Удаляются анкета, сообщения и вложения автора. Чужие сообщения и созданные комнаты остаются. Уже сохранённые другими людьми копии отозвать нельзя. Сроки хранения технических журналов и резервных копий для публичного запуска ещё не утверждены.</p>
+      </section>
+      <h3>Связь с администрацией</h3>
+      <p>Вопросы о правилах, данных и удалении аккаунта: <button type="button" id="docDM">ЛС [KGB]007</button><span id="docNick">ЛС [KGB]007 после входа</span> или <a href="https://t.me/GentleBoss026" target="_blank" rel="noopener noreferrer">Телеграм @GentleBoss026</a>. Не отправляй пароль или код восстановления.</p>
+      <p id="docError" role="alert"></p>
+      <button class="introClose" type="button">Назад</button>
+    </div>
+  </dialog>
+  <main hidden id="room">
+    <section id="thread">
+      <div class="roomStrip">
+        <strong>Комнаты</strong>
+        <div id="roomList" aria-label="Список комнат"></div>
+        <button id="newRoom">+ Создать</button>
+      </div>
+      <div id="roomInfo" hidden><span id="roomTopic"></span><button id="closeRoom">Удалить комнату</button></div>
+      <div hidden id="roomHere"><strong id="hereCount">В комнате</strong><div id="herePeople" aria-label="Сейчас в комнате"></div></div>
+      <div class="bar"><div><h2 id="title">Общий чат</h2><small id="status" role="status"></small></div>
+        <button id="blockPeer" hidden aria-label="В чёрный список" title="В чёрный список"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg></button>
+        <button id="sound" aria-pressed="false" title="Звук ЛС и обращений" aria-label="Звук ЛС и обращений">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 20q2 3 4 0"/><path id="mute" d="M3 3l18 18"/></svg>
+        </button>
+        <button id="sync">Обновить</button>
+      </div>
+      <div id="alerts" aria-live="polite">
+        <button type="button" hidden id="incoming"></button>
+        <button type="button" hidden id="mention"></button>
+      </div>
+      <div id="history" role="log" aria-label="Сообщения"></div>
+      <small id="typing" role="status"></small>
+      <p id="limitNote" role="status"></p>
+      <p id="error" role="alert"></p>
+      <div class="pending" id="replyBox" hidden><span id="replyText"></span><button id="cancelReply" aria-label="Отменить ответ">×</button></div>
+      <div class="pending" id="attachment" hidden><span id="thumb"></span><span id="attachmentTitle"></span><button id="dropPhoto" aria-label="Убрать вложение">×</button></div>
+      <div id="picker" hidden></div>
+      <div id="readOnly" hidden><span>Переписка доступна только для чтения.</span><button id="restore">Разблокировать</button></div>
+      <form id="compose">
+        <input type="file" id="dmFile" hidden accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime">
+        <button type="button" id="attach" title="Фото или видео до 30 секунд, до 10 МБ" aria-label="Прикрепить фото или видео">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 3 3 5-6 5 6"/></svg>
+        </button>
+        <button type="button" id="emoji" aria-label="Смайлики" title="Смайлики" aria-expanded="false">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 14q4 5 8 0M9 9v1m6-1v1"/></svg>
+        </button>
+        <input required maxlength="2000" id="text" aria-label="Сообщение" placeholder="Напиши сообщение…" autocomplete="off">
+        <button class="action" aria-label="Отправить" id="send">↑</button>
+      </form>
+    </section>
+    <aside>
+      <div class="accountRow">
+        <button id="myProfile" aria-haspopup="dialog"><span><strong id="myName"></strong><small id="myMood"></small><span>Моя анкета</span></span></button>
+        <button id="accountOpen" title="Безопасность и приватность" aria-label="Безопасность и приватность" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3.5 5.5V11c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5.5Z"/><path d="m8 12 3 3 5-6"/></svg></button>
+      </div>
+      <button id="findPeople" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Поиск по анкетам</button>
+      <nav aria-label="Выбор переписки">
+        <button type="button" data-peer="" aria-pressed="true">Общий чат<span class="badge" id="mentionCount" hidden></span></button>
+        <div id="switcher"><button id="allPeople" aria-pressed="true">Участники</button><button id="dmTab" aria-pressed="false">Диалоги</button><button id="friendsTab" aria-pressed="false">Друзья<span class="badge" hidden id="friendCount" aria-live="polite"></span></button></div>
+        <div id="peers"></div>
+        <div id="dialogs" hidden></div>
+        <div id="friends" hidden></div>
+      </nav>
+      <button id="moderate" hidden>На проверке</button>
+      <button id="blacklist">Чёрный список</button>
+    </aside>
+  </main>
+  <dialog id="account" class="secure" aria-labelledby="accountTitle">
+    <h2 id="accountTitle">Безопасность и приватность</h2>
+    <div class="docLinks"><button type="button" data-doc="rules">Правила чата</button><button type="button" data-doc="privacy">Политика конфиденциальности</button></div>
+    <div class="secureButtons"><button id="changePass">Сменить пароль</button><button id="newCode">Заменить код восстановления</button></div>
+    <form id="privacyForm">
+      <h3>Приватность</h3>
+      <label><input id="quietMode" type="checkbox">Скрыть онлайн и время посещения</label>
+      <small>Также скроет тебя в списках комнат и индикаторе «печатает». Твои сообщения останутся видны.</small>
+      <label><input id="hideSearch" type="checkbox">Не показывать анкету в поиске</label>
+      <small>Анкету по-прежнему можно открыть по нику в чате.</small>
+      <label><input id="onlyFriends" type="checkbox">Принимать ЛС только от друзей</label>
+      <label><input id="privatePhotos" type="checkbox">Показывать фото и аватар только друзьям</label>
+      <p id="privacyNote" role="status"></p>
+      <div class="secureButtons"><button type="button" id="accountClose">Закрыть</button><button class="action" id="privacySave">Сохранить</button></div>
+    </form>
+  </dialog>
+  <dialog id="credential" class="secure" aria-labelledby="credentialTitle">
+    <form id="credentialForm" method="post">
+      <h2 id="credentialTitle"></h2>
+      <p id="credentialHint"></p>
+      <label>Ник<input id="accountNick" autocomplete="username" maxlength="32" required></label>
+      <label id="backupLabel">Код восстановления<input id="backupInput" type="text" autocomplete="one-time-code" maxlength="64" spellcheck="false" required></label>
+      <label id="oldLabel">Текущий пароль<input id="oldPass" type="password" autocomplete="current-password" required></label>
+      <div id="newFields">
+        <label>Новый пароль<input id="newPass" type="password" autocomplete="new-password" minlength="10" required></label>
+        <small>Не меньше 10 символов.</small>
+        <label>Повтори новый пароль<input id="repeatPass" type="password" autocomplete="new-password" required></label>
+      </div>
+      <p id="credentialNote" role="alert"></p>
+      <div class="secureButtons"><button id="credentialCancel" type="button">Отмена</button><button class="action" id="credentialSave">Подтвердить</button></div>
+    </form>
+  </dialog>
+  <dialog id="backupDialog" class="secure" aria-labelledby="backupTitle">
+    <h2 id="backupTitle">Сохрани код восстановления</h2>
+    <p>Этот код показывается один раз. Он заменит пароль, если ты забудешь его. Сохрани код в менеджере паролей и никому не передавай, даже администратору.</p>
+    <output id="backupValue"></output>
+    <p id="copyNote" role="status"></p>
+    <div class="secureButtons"><button id="copyBackup">Скопировать</button><button class="action" id="backupDone">Код сохранён</button></div>
+  </dialog>
+  <dialog id="finder" aria-labelledby="finderTitle">
+    <div class="findHead"><h2 id="finderTitle">Поиск по анкетам</h2><button id="findClose" aria-label="Закрыть поиск">×</button></div>
+    <div class="findLayout">
+      <form id="findFilters">
+        <div class="findPair">
+          <label>Ник<input type="search" name="nick" autocomplete="off" placeholder="Любой"></label>
+          <label>Город<input type="search" name="city" autocomplete="off" placeholder="Любой"></label>
+        </div>
+        <label>Кого ищешь<select name="gender"><option value="">Всех</option><option value="Женщина">Женщин</option><option value="Мужчина">Мужчин</option></select></label>
+        <div class="findPair">
+          <label>Возраст от<input type="number" name="from" min="18" max="99" placeholder="18" inputmode="numeric"></label>
+          <label>До<input type="number" name="to" min="18" max="99" placeholder="99" inputmode="numeric"></label>
+        </div>
+        <label>Интересы<input type="search" name="interests" placeholder="Кино, музыка" autocomplete="off"></label>
+        <fieldset id="findGoals"><legend>Цели знакомства</legend><small>Хотя бы одна из выбранных</small></fieldset>
+        <label class="findCheck"><input type="checkbox" name="online">Сейчас в сети</label>
+        <label class="findCheck"><input type="checkbox" name="verified">Только подтверждённые</label>
+        <button type="reset">Сбросить фильтры</button>
+      </form>
+      <div class="findMatches">
+        <div class="findBar"><strong id="findCount" role="status"></strong><button id="toggleFilters" aria-expanded="false" aria-controls="findFilters">Фильтры</button></div>
+        <div id="findResults"></div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="staffDesk" aria-labelledby="deskTitle">
+    <div class="deskHead"><h2 id="deskTitle">Управление чатом</h2><button id="staffReload">Обновить</button><button id="staffClose" aria-label="Закрыть">×</button></div>
+    <nav id="staffTabs" aria-label="Разделы управления">
+      <button data-section="reports">Жалобы</button><button data-section="people">Участники</button>
+      <button data-section="spam">Антиспам</button>
+      <button data-section="sanctions">Наказания</button><button data-section="invites">Приглашения</button><button data-section="log">Журнал</button>
+      <button data-section="stats">Статистика</button>
+    </nav>
+    <input type="search" id="staffSearch" hidden placeholder="Найти по нику" aria-label="Найти по нику">
+    <p id="deskStatus" role="status"></p><div id="deskRows"></div>
+  </dialog>
+  <dialog id="caseDialog" aria-labelledby="caseTitle">
+    <form id="caseForm">
+      <h2 id="caseTitle"></h2><p id="caseInfo"></p>
+      <label id="termLabel">Срок<select id="caseTerm"></select></label>
+      <label>Причина<textarea id="caseReason" maxlength="300" rows="3" required></textarea></label>
+      <p id="caseError" role="alert"></p>
+      <button type="button" id="caseCancel">Отмена</button> <button class="action" id="caseSubmit">Подтвердить</button>
+    </form>
+  </dialog>
+  <dialog id="roomBuilder" aria-labelledby="builderTitle">
+    <form id="roomForm">
+      <h2 id="builderTitle">Новая комната</h2>
+      <label>Название<input id="roomName" required minlength="2" maxlength="30" placeholder="Кино и сериалы"></label>
+      <label>Тема · необязательно<input id="roomDescription" maxlength="80" placeholder="Что смотрим по вечерам?"></label>
+      <label class="adultOption"><input type="checkbox" id="roomAdult">Строго 18+ · интимные темы</label>
+      <p>Без галочки действуют правила общего чата. Название и тему увидят все участники.</p>
+      <p><strong>Через 14 дней без новых сообщений комната автоматически удалится вместе со всей перепиской, фото и видео.</strong> Если никто не напишет, срок начнётся с момента создания. Просмотр комнаты его не продлевает.</p>
+      <p id="roomError" role="alert"></p>
+      <button type="button" id="cancelRoom">Отмена</button>
+      <button class="action" id="createRoom">Создать</button>
+    </form>
+  </dialog>
+  <dialog id="adultGate" aria-labelledby="gateTitle">
+    <h2 id="gateTitle">Комната 18+</h2>
+    <p>Здесь могут быть откровенные разговоры, фото и видео. Предложения интима или встреч за вознаграждение разрешены только с подтверждённой анкетой.</p>
+    <p>Входя, ты подтверждаешь, что тебе есть 18 лет и ты согласен видеть такие материалы.</p>
+    <form method="dialog"><button autofocus value="cancel">Отмена</button> <button class="action" value="enter">Мне есть 18, войти</button></form>
+  </dialog>
+  <dialog id="person" aria-labelledby="personName">
+    <button id="closePerson" aria-label="Закрыть">×</button>
+    <h2 id="personName"></h2>
+    <div id="details" hidden>
+      <div id="gallery"></div>
+      <p id="meta"></p>
+      <dl id="facts"></dl>
+      <p id="about"></p>
+      <div id="contacts"></div>
+    </div>
+    <button class="action" id="write">Написать в ЛС</button>
+    <button id="showProfile" aria-controls="details" aria-expanded="false">Посмотреть анкету</button>
+    <div id="relationship"></div>
+    <button id="reportPerson">Пожаловаться на анкету</button>
+    <button id="blockPerson">В чёрный список</button>
+    <div id="manage"></div>
+  </dialog>
+  <dialog id="review" aria-labelledby="reviewTitle">
+    <h2 id="reviewTitle">Проверка публикаций</h2>
+    <small>Только общий чат. Открой вложение перед решением. Не допускай наготу и сексуальные материалы.</small>
+    <p role="alert" id="reviewError"></p>
+    <div id="queue"></div>
+    <button id="reviewClose">Закрыть</button>
+  </dialog>
+  <dialog id="movie" aria-label="Просмотр видео">
+    <button id="movieClose">Закрыть ×</button>
+    <video id="player" controls playsinline controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback></video>
+  </dialog>
+  <dialog id="mediaConsent" aria-labelledby="mediaTitle" aria-describedby="mediaWarning">
+    <h2 id="mediaTitle"></h2>
+    <p id="mediaWarning">Отправка интимных фото и видео — твоё решение. Отправляй их только с согласия получателя и всех изображённых людей. Всем должно быть не меньше 18 лет.</p>
+    <p>За решение отправить файл отвечаешь ты. Администрация не может гарантировать, что получатель не сохранит или не передаст его. Даже при отключённом скачивании возможна запись экрана.</p>
+    <form method="dialog"><button autofocus value="cancel">Отмена</button><button class="action" value="send">Отправить</button></form>
+  </dialog>
+  <dialog id="blockedList" aria-labelledby="blockedTitle">
+    <h2 id="blockedTitle">Чёрный список</h2>
+    <div id="blockedRows"></div>
+    <button id="closeList">Закрыть</button>
+  </dialog>
+  <dialog id="blockConfirm" aria-labelledby="blockTitle" aria-describedby="blockInfo">
+    <h2 id="blockTitle"></h2>
+    <p id="blockInfo"></p>
+    <p id="blockError" role="alert"></p>
+    <button class="action" id="blockYes"></button>
+    <button id="blockNo" autofocus>Отмена</button>
+  </dialog>
+  <dialog id="consent" aria-labelledby="consentTitle" aria-describedby="consentText">
+    <h2 id="consentTitle"></h2>
+    <p id="consentText"></p>
+    <p id="consentError" role="alert"></p>
+    <button id="agree" class="action"></button>
+    <button id="disagree" autofocus>Отмена</button>
+  </dialog>
+  <dialog id="actions" aria-labelledby="actionTitle">
+    <h2 id="actionTitle">Сообщение</h2>
+    <p id="excerpt"></p>
+    <div id="choices">
+      <button id="reply">Ответить с цитатой</button>
+      <button id="reportMessage">Пожаловаться</button>
+      <button id="editMessage">Редактировать</button>
+      <button id="deleteMessage">Удалить</button>
+    </div>
+    <form hidden id="editMessageForm">
+      <textarea aria-label="Текст сообщения" id="editText" maxlength="2000" rows="4" required></textarea>
+      <button class="action">Сохранить</button>
+    </form>
+    <button hidden class="action" id="confirmDelete">Удалить у всех</button>
+    <p role="alert" id="actionError"></p>
+    <button id="cancelAction">Отмена</button>
+  </dialog>
+  <dialog id="editor" aria-labelledby="editTitle">
+    <form id="editForm">
+      <h2 id="editTitle">Моя анкета</h2>
+      <small>Закрытый тест · Только вымышленные данные и фото без реальных людей.</small>
+      <fieldset id="fields">
+        <section id="verification">
+          <strong>Подтверждение реальности</strong>
+          <p>В общем чате объявления с предложением интима или оплаты за встречу запрещены всем. В ЛС девушки могут отправлять такие сообщения только после подтверждения анкеты. Обычные приглашения на встречу разрешены.</p>
+          <div id="verifyContact">
+            <p>Чтобы получить отметку «Реальный» или «Реальная», укажи пол, сохрани анкету и свяжись с администратором чата. В Телеграме укажи свой ник: <b id="verifyNick"></b>.</p>
+            <button id="verifyDM" type="button">Написать [KGB]007 в ЛС</button>
+            <a href="https://t.me/GentleBoss026" target="_blank" rel="noopener noreferrer">Телеграм · @GentleBoss026</a>
+          </div>
+          <p id="verifiedNotice" hidden>Анкета подтверждена администратором.</p>
+        </section>
+        <div class="photoHead"><strong>Фото</strong><button type="button" id="addPhoto">Добавить фото</button></div>
+        <input type="file" id="files" hidden multiple accept="image/jpeg,image/png,image/webp">
+        <div id="photos"></div>
+        <small>До 4 фото. Первое будет аватаркой.</small>
+        <label>Настроение<select id="mood"><option value="">Не показывать</option></select></label>
+        <div class="pair">
+          <label>Возраст<input id="age" required type="number" min="18" max="99"></label>
+          <label>Город<input id="city" maxlength="48" autocomplete="off"></label>
+          <label>Пол<select id="gender"><option value="">Не указан</option><option>Мужчина</option><option>Женщина</option></select></label>
+          <label>Кого ищу<select id="seeking"><option value="">Не указано</option><option>Мужчин</option><option>Женщин</option><option>Всех</option></select></label>
+        </div>
+        <fieldset id="goals"><legend>Цели знакомства <small>Можно несколько</small></legend></fieldset>
+        <label>Интересы<input id="interests" maxlength="180" placeholder="Кино, походы, настольные игры"></label>
+        <label>О себе<textarea id="bio" rows="3" maxlength="300"></textarea></label>
+        <fieldset id="privateLinks">
+          <legend>Контакты для друзей</legend>
+          <small>Необязательно. После принятия заявки все твои друзья увидят эти ссылки, в том числе добавленные позже. В открытом поле «О себе» контакты не указывай.</small>
+          <label>Telegram<input id="tg" maxlength="240" autocomplete="off" placeholder="@ник или ссылка t.me" spellcheck="false"></label>
+          <label>ВКонтакте<input id="vk" maxlength="240" autocomplete="off" placeholder="Ник или ссылка vk.com" spellcheck="false"></label>
+          <label>MAX<input id="mx" maxlength="240" autocomplete="off" placeholder="Ссылка на профиль max.ru/u/…" spellcheck="false"></label>
+        </fieldset>
+        <section id="retention">
+          <strong>Удаление аккаунта</strong>
+          <p id="retentionText">Если не заходить в чат 90 дней, аккаунт удалится автоматически вместе с твоими сообщениями, фото и видео. Каждое посещение начинает отсчёт заново. При действующем бане автоудаление не выполняется.</p>
+          <button type="button" id="leaveAccount">Удалить мой аккаунт</button>
+        </section>
+      </fieldset>
+      <div class="editActions">
+        <p id="editError" role="alert"></p>
+        <button type="button" id="back">Назад без сохранения</button>
+        <button class="action" id="save">Сохранить и вернуться</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="leaveDialog" aria-labelledby="leaveTitle">
+    <form id="leaveForm" method="post">
+      <h2 id="leaveTitle">Удалить аккаунт навсегда?</h2>
+      <p>Исчезнут анкета, контакты, список друзей, твои сообщения, фото и видео, в том числе из личных переписок. Созданные тобой комнаты и сообщения других участников останутся.</p>
+      <p><strong>Отменить удаление нельзя.</strong> Введи текущий пароль для подтверждения.</p>
+      <label>Аккаунт<input readonly id="leaveNick" autocomplete="username"></label>
+      <label>Пароль<input required id="leavePassword" type="password" autocomplete="current-password"></label>
+      <p id="leaveError" role="alert"></p>
+      <button type="button" id="leaveCancel" autofocus>Отмена</button>
+      <button class="action" id="leaveSubmit">Удалить навсегда</button>
+    </form>
+  </dialog>
+  <dialog id="viewer" aria-label="Просмотр фотографии"><button id="dismiss">Закрыть ×</button><div id="large"></div></dialog>
 </body>
 </html>
