@@ -42,7 +42,7 @@
         <label>Возраст<input id="demoAge" type="number" min="18" max="99" required inputmode="numeric" placeholder="18–99"></label>
       </div>
       <small>Ник: 2–24 символа, латинские буквы, цифры и знак «_».</small>
-      <label>Одноразовый код<input id="demoInvite" required autocomplete="off" spellcheck="false" placeholder="24 знака от администратора"></label>
+      <label>Код приглашения<input id="demoInvite" required autocomplete="off" spellcheck="false" placeholder="Код от знакомого"></label>
       <label>Пароль<input id="demoPass" type="password" autocomplete="new-password" minlength="10" required placeholder="Не меньше 10 символов"></label>
       <label>Повтори пароль<input id="demoRepeat" type="password" autocomplete="new-password" required></label>
       <label class="demoCheck"><input id="demoAdult" type="checkbox" required>Мне есть 18 лет.</label>
@@ -50,7 +50,7 @@
       <div class="demoCheck"><input id="demoPrivacy" type="checkbox" aria-label="Подтверждаю ознакомление с политикой конфиденциальности" required><span><label for="demoPrivacy">Подтверждаю ознакомление с</label> <button type="button" data-doc="privacy">политикой конфиденциальности</button>.</span></div>
       <p id="demoError" role="alert"></p>
       <button class="action" id="checkSignup">Создать аккаунт</button>
-      <small>Код действует один раз. После входа предложу заполнить анкету.</small>
+      <small>Один общий код можно передавать друзьям. После входа предложу заполнить анкету.</small>
     </form>
     <div id="demoSuccess" hidden role="status">
       <h3>Аккаунт создан</h3>
@@ -222,7 +222,7 @@
     <nav id="staffTabs" aria-label="Разделы управления">
       <button data-section="reports">Жалобы</button><button data-section="people">Участники</button>
       <button data-section="spam">Антиспам</button>
-      <button data-section="sanctions">Наказания</button><button data-section="invites">Приглашения</button><button data-section="log">Журнал</button>
+      <button data-section="sanctions">Наказания</button><button data-section="log">Журнал</button>
       <button data-section="stats">Статистика</button>
     </nav>
     <input type="search" id="staffSearch" hidden placeholder="Найти по нику" aria-label="Найти по нику">
