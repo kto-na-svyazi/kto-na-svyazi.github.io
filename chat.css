@@ -318,8 +318,9 @@ article{position:relative;max-width:calc(100% - 44px)}
   h1{font-size:clamp(30px,8vw,42px)}
   #entry img{width:34%;margin:0}
   #login{padding:22px 18px}
-  #room{display:flex;flex-direction:column;height:calc(100dvh - 76px);gap:8px}
-  aside{order:-1;padding:8px 12px}
+  #room{display:flex;flex-direction:column;height:auto;min-height:calc(100dvh - 76px);gap:8px}
+  #thread{order:0;flex:none;min-height:calc(100dvh - 84px)}
+  aside{order:1;flex:none;padding:8px 12px}
   #room aside h2{font-size:15px}
   #room aside{position:relative}
   #blacklist{position:absolute;right:10px;top:13px;width:auto;padding:5px 0;border:none;font-size:12px}
