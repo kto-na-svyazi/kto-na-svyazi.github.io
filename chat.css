@@ -169,6 +169,9 @@ dialog p{margin-bottom:14px;white-space:pre-wrap}
 #compose input{margin:0}
 #send{border-radius:50%;font-size:25px;line-height:1;min-width:46px;height:46px}
 #error{padding-bottom:10px}
+#videoNote{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;color:#726972;font-size:13px;line-height:1.4;text-align:center}
+#videoNote svg{flex:none}
+#compose[hidden]+#videoNote{display:none}
 .avatar,.picture,canvas,video,#large,.dmPic{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}
 #mediaConsent{width:min(465px,94vw)}
 #mediaConsent form{display:flex;gap:10px;margin-top:18px}

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <title>Кто на связи · Закрытый тест</title>
   <link rel="icon" href="/heart.svg">
-  <link rel="stylesheet" href="/chat.css?v=photo3">
+  <link rel="stylesheet" href="/chat.css?v=video-note">
   <script defer src="/chat-photo3.js"></script>
 </head>
 <body>
@@ -126,7 +126,7 @@
       <div id="readOnly" hidden><span>Переписка доступна только для чтения.</span><button id="restore">Разблокировать</button></div>
       <form id="compose">
         <input type="file" id="dmFile" hidden accept="image/*">
-        <button type="button" id="attach" title="Фото до 25 МБ: JPEG, PNG или WebP" aria-label="Прикрепить фото">
+        <button type="button" id="attach" title="Фото до 25 МБ: JPEG, PNG или WebP" aria-label="Прикрепить фото" aria-describedby="videoNote">
           <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 3 3 5-6 5 6"/></svg>
         </button>
         <button type="button" id="emoji" aria-label="Смайлики" title="Смайлики" aria-expanded="false">
@@ -135,6 +135,10 @@
         <input required maxlength="2000" id="text" aria-label="Сообщение" placeholder="Напиши сообщение…" autocomplete="off">
         <button class="action" aria-label="Отправить" id="send">↑</button>
       </form>
+      <small id="videoNote">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M9 5h5a2 2 0 0 1 2 2v5l6-4v8l-2-1M3 6a2 2 0 0 0-1 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"/></svg>
+        Загрузка видео пока недоступна
+      </small>
     </section>
     <aside>
       <div class="accountRow">
