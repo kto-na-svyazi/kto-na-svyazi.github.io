@@ -131,6 +131,7 @@ button:disabled{opacity:.55;cursor:wait}
 :focus-visible{outline:3px solid #3554ab;outline-offset:2px}
 #enter{margin-top:26px;width:100%;padding:14px}
 #notice,#error{color:#b32520;overflow-wrap:anywhere}
+#telegramHint{margin:16px 0 0;padding:12px 14px;border:1px solid #efc6bd;border-radius:12px;background:#fff0eb;color:#7f2924;font-size:14px}
 #room{height:calc(100dvh - 105px);display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px}
 #thread,aside{padding:20px}
 aside{display:flex;flex-direction:column;min-height:0}

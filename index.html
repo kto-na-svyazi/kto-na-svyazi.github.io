@@ -6,7 +6,7 @@
   <title>Кто на связи · Закрытый тест</title>
   <link rel="icon" href="/heart.svg">
   <link rel="stylesheet" href="/chat.css?v=video-note">
-  <script defer src="/chat-session.js"></script>
+  <script defer src="/chat-telegram.js"></script>
 </head>
 <body>
   <header><img src="/heart.svg" alt="" width="36" height="36">Кто на связи
@@ -17,6 +17,7 @@
     <form id="login" method="post">
       <h2>Войти в чат</h2>
       <p>Вход для участников закрытого теста. Используй только вымышленные данные.</p>
+      <p hidden id="telegramHint">Ты открыл сайт внутри Telegram. Чтобы не входить заново, нажми <strong>⋯</strong> сверху и выбери <strong>«Открыть в Safari»</strong> или внешний браузер. Встроенное окно Telegram не видит сохранённый вход обычного браузера.</p>
       <label>Ник<input required id="nick" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Твой ник"></label>
       <label>Пароль<input required id="password" type="password" autocomplete="current-password" placeholder="Пароль от тестовой анкеты"></label>
       <button disabled class="action" id="enter">Войти</button>
