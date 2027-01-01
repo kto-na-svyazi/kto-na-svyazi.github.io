@@ -7,7 +7,7 @@
   <title>Кто на связи · Чат 18+</title>
   <link rel="icon" href="/heart.svg">
   <link rel="stylesheet" href="/chat.css?v=video-note">
-  <script defer src="/chat-private1.js"></script>
+  <script defer src="/chat-sealed1.js"></script>
 </head>
 <body>
   <header><img src="/heart.svg" alt="" width="36" height="36">Кто на связи
@@ -84,8 +84,9 @@
         <p>Возраст, город, фото и остальные поля анкеты заполняешь по желанию. Мы храним сообщения, вложения, реакции, связи с друзьями, блокировки, посещения и отметки чтения. Для безопасности обрабатываем жалобы, решения модерации и срабатывания фильтров. Текст обращения через форму обратной связи может попасть в Telegram администратора.</p>
         <h3>Кто что видит</h3>
         <p>Анкеты и общий чат видны участникам с учётом блокировок. В настройках под значком щита можно скрыть онлайн и время посещения, убрать анкету из поиска, ограничить ЛС и фото кругом друзей. Скрытие из поиска не скрывает анкету при нажатии на ник. Контакты из специальных полей видят только друзья.</p>
-        <p>ЛС доступны собеседникам, но не защищены сквозным шифрованием. Сервер проверяет текст и подписи на спам. При жалобе модерация получает ник заявителя, причину и текст выбранного сообщения, а не весь диалог. В сводке антиспама текста ЛС нет.</p>
-        <p>Браузер пересобирает фото перед отправкой в Supabase. Сервер администратора получает исходное видео вместе с метаданными. Перед публикацией новых роликов он убирает стандартные метки, включая координаты и время съёмки. Лицо, голос и детали в кадре остаются. Если не хочешь раскрывать место съёмки даже серверу, удали координаты до отправки.</p>
+        <p>Новые ЛС (текст, подписи, фото и видео) шифруются на устройствах. Старые сообщения без шифрования отмечены отдельно. Общий чат и комнаты не защищены сквозным шифрованием. Сервер видит участников, время, размер, тип вложения, реакции и отметки чтения. Для новых ЛС он ограничивает частоту отправок, но не проверяет содержание. При жалобе на такое ЛС модерации доступны твой ник и описание, а не расшифрованное сообщение.</p>
+        <p>Первый браузер создаёт ключ ЛС. Для подключения следующего нужен уже подключённый браузер. Выход из аккаунта не стирает ключ с устройства. Если очистить данные всех браузеров, старые защищённые ЛС нельзя восстановить даже по коду от аккаунта. Устройства используют общий ключ: если он попадёт к постороннему, под угрозой и старая история. Сверяй код диалога по другому каналу. Шифрование не защищает от подмены кода сайта, доступа к устройству или копирования собеседником.</p>
+        <p>Браузер пересобирает фото перед отправкой. Личное видео он преобразует и шифрует до загрузки. В общем чате и комнатах исходное видео с метаданными поступает на сервер администратора для обработки. Лицо, голос и детали в кадре остаются.</p>
         <p>Видео доступно 7 дней. В комнате сообщение видят все вошедшие, видео — владелец и те, кому он разрешил просмотр. Удаление сообщения закрывает доступ, сам файл удаляется позже при очистке.</p>
         <h3>Сроки и удаление</h3>
         <p>Комната удаляется со всей историей через 14 суток без публикаций. Аккаунт удаляется через 90 суток без посещений, кроме администратора, модераторов и пользователей с действующим баном. Служебные счётчики антиспама очищаются через несколько минут после окончания лимитов, сводки — примерно через сутки.</p>
@@ -117,6 +118,7 @@
         <button type="button" hidden id="incoming"></button>
         <button type="button" hidden id="mention"></button>
       </div>
+      <button id="dmStatus" type="button" hidden style="font-size:13px;color:#922b23;white-space:normal;line-height:1.35;padding:6px"></button>
       <div id="history" role="log" aria-label="Сообщения"></div>
       <small id="typing" role="status"></small>
       <p id="limitNote" role="status"></p>
@@ -133,7 +135,7 @@
         <button type="button" id="emoji" aria-label="Смайлики" title="Смайлики" aria-expanded="false">
           <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 14q4 5 8 0M9 9v1m6-1v1"/></svg>
         </button>
-        <input required maxlength="2000" id="text" aria-label="Сообщение" placeholder="Напиши сообщение…" autocomplete="off">
+        <input required maxlength="2000" id="text" aria-label="Сообщение" placeholder="Напиши сообщение…" autocomplete="off" spellcheck="false" autocorrect="off">
         <button class="action" aria-label="Отправить" id="send">↑</button>
       </form>
       <small id="videoNote">
@@ -157,8 +159,35 @@
       <button id="blacklist">Чёрный список</button>
     </aside>
   </main>
+  <dialog id="dmSecurity" class="secure" aria-labelledby="dmHead" style="overflow-wrap:anywhere">
+    <div class="introHead"><h2 id="dmHead">Защита ЛС</h2><button type="button" id="dmClose" aria-label="Закрыть">×</button></div>
+    <p>Ключ хранится в браузере и остаётся после выхода. Не очищай данные сайта, пока не подключишь ещё одно устройство. Пароль и код восстановления аккаунта не возвращают историю ЛС.</p>
+    <section id="dmCompare" hidden>
+      <h3>Код диалога</h3>
+      <p>Сравните код лично или голосом. Если он отличается, не отправляй сообщения.</p>
+      <strong id="dmFingerprint"></strong>
+      <button type="button" id="dmMatch" class="action">Коды совпадают</button>
+    </section>
+    <section id="dmCurrent" hidden>
+      <h3>Подключить другое устройство</h3>
+      <p>Открой «Защита ЛС» в том же аккаунте на новом устройстве. Введи код только с собственного экрана. Не принимай коды из переписки.</p>
+      <label>Код нового устройства<input id="dmLinkCode" maxlength="43" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+      <button type="button" id="dmApprove" class="action">Разрешить доступ к ЛС</button>
+    </section>
+    <section id="dmOther" hidden>
+      <p>На подключённом устройстве открой щит → «Защита ЛС» и введи этот код. Не закрывай окно до получения ключа.</p>
+      <code id="dmPair" style="user-select:all"></code>
+      <div class="secureButtons"><button type="button" id="dmCopy">Копировать код</button><button type="button" class="action" id="dmReceive">Получить ключ</button></div>
+    </section>
+    <details><summary>Устройство потеряно?</summary>
+      <p>Войди заново и в течение двух минут создай новый ключ. Прежние защищённые ЛС с ним не откроются. Собеседникам понадобится сверить новый код.</p>
+      <button type="button" id="dmReset">Сбросить ключ ЛС</button>
+    </details>
+    <p id="dmHint" role="status"></p>
+  </dialog>
   <dialog id="account" class="secure" aria-labelledby="accountTitle">
     <h2 id="accountTitle">Безопасность и приватность</h2>
+    <button type="button" id="dmSettings" class="action">Защита ЛС · Устройства</button>
     <div class="docLinks"><button type="button" data-doc="rules">Правила чата</button><button type="button" data-doc="privacy">Политика конфиденциальности</button></div>
     <div class="secureButtons"><button id="changePass">Сменить пароль</button><button id="newCode">Заменить код восстановления</button></div>
     <form id="privacyForm">
