@@ -270,7 +270,14 @@ article{position:relative;max-width:calc(100% - 44px)}
 .votes{display:flex;gap:4px;flex-wrap:wrap}
 .votes button{font-size:14px;color:#40343a;padding:2px 7px;margin-top:6px;border-radius:18px}
 .votes button[aria-pressed=true]{background:#ffe3d9;border-color:#aa3126}
-@media(min-width:761px){article{max-width:84%}}
+@media(min-width:761px){
+  article{max-width:84%}
+  aside nav,#peers,#dialogs,#friends{flex:1 1 0;min-height:0}
+  #switcher{flex:none}
+  #peers{gap:2px}
+  #peers button,#dialogs [data-peer],#friends section>div>button:first-child{padding-block:5px}
+  #blacklist{margin-top:0}
+}
 #myProfile:before,#peers button:before{display:none}
 #myProfile{padding:4px 0;line-height:1.35}
 #myProfile strong{font-size:18px}
