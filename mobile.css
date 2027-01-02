@@ -1,4 +1,24 @@
 .phone{display:none}
+#room #supportOpen{font-size:14px;color:#a22d25;padding:10px 6px;min-height:42px}
+#room #supportOpen:before,#supportRail{display:none}
+#supportDialog{width:min(380px,94vw);max-height:90dvh;padding:20px}
+#supportDialog form{position:absolute;top:10px;right:10px}
+#supportDialog form button{width:40px;height:40px;font-size:23px;padding:0;border:0}
+#supportDialog h2{margin-right:30px}
+#supportCard{font-size:15px;line-height:1.45}
+#supportCard h2{margin-block:0}
+#supportCard p{margin:12px 0 18px}
+#supportCard ul{list-style:none;display:grid;gap:12px;margin:12px 0 20px;padding:0}
+#supportCard li{display:flex;gap:10px}
+#supportCard svg{flex:none;width:20px;height:20px;margin-top:1px;fill:none;stroke:#b33229;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+#supportCard a{display:block;text-align:center;padding:11px 4px;color:#a22d25;background:#fff4ef;border:1px solid #f2c4b8;border-radius:12px;font-weight:600;text-decoration:none}
+#supportCard a:hover{background:#ffe8df}
+#supportCard small{display:block;font-size:13px;margin-top:10px}
+@media(min-width:1680px) and (min-height:640px){
+  #room #supportOpen{display:none}
+  #supportRail{display:block;position:fixed;top:84px;left:calc(50% + 566px);width:min(290px,50% - 590px);max-height:calc(100dvh - 105px);overflow:auto;background:white;border:1px solid #e9ded7;border-radius:24px;padding:20px}
+  #supportRail:empty{display:none}
+}
 #entryDocs .guideLinks{flex-basis:100%;padding-inline:10px}
 #entryDocs .guideLinks a,#entryDocs [data-invite],#room #inviteFriend{font-size:14px;color:#a22d25;text-decoration:none;padding:8px 0}
 #entryDocs .guideLinks a:hover{text-decoration:underline}
@@ -83,7 +103,7 @@
   #roomSheet #newRoom{text-align:center;margin-top:7px}
   #room aside{padding:0 12px}
   #room #listHeading{display:block;flex:none;font-size:21px;margin:0;padding:14px 4px}
-  #room:not([data-view=profile]) aside :is(.accountRow,#blacklist,#moderate,#profileActions,#inviteFriend),
+  #room:not([data-view=profile]) aside :is(.accountRow,#blacklist,#moderate,#profileActions,#inviteFriend,#supportOpen),
   #room[data-view=profile] aside nav,#room:not([data-view=people]) #findPeople,
   #room aside nav>button[data-peer],#room #dmTab,#room[data-view=dialogs] #switcher{display:none}
   #room aside nav,#room #peers,#room #dialogs,#room #friends{flex:1 1 0;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;margin:0;min-height:0;max-height:none;white-space:normal}

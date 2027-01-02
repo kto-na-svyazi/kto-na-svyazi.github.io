@@ -23,9 +23,9 @@
     {"@context":"https://schema.org","@type":"WebSite","name":"Кто на связи","url":"https://kto-na-svyazi.github.io/","inLanguage":"ru","isAccessibleForFree":true,"isFamilyFriendly":false}
   </script>
   <link rel="icon" href="/heart.svg">
-  <link rel="stylesheet" href="/chat.css?v=invite1">
-  <link rel="stylesheet" href="/mobile.css?v=invite1">
-  <script defer src="/chat-invite1.js"></script>
+  <link rel="stylesheet" href="/chat.css?v=support1">
+  <link rel="stylesheet" href="/mobile.css?v=support1">
+  <script defer src="/chat-support1.js"></script>
 </head>
 <body>
   <header><img src="/heart.svg" alt="" width="36" height="36">Кто на связи
@@ -198,9 +198,30 @@
       </nav>
       <button id="moderate" hidden>На проверке</button>
       <button type="button" id="inviteFriend" data-invite aria-haspopup="dialog">Пригласить друга</button>
+      <button type="button" id="supportOpen" aria-haspopup="dialog" aria-controls="supportDialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21 3.5 12A5.6 5.6 0 0 1 12 4.8 5.6 5.6 0 0 1 20.5 12Z"/></svg>Развитие проекта
+      </button>
       <button id="blacklist">Чёрный список</button>
       <div class="phone" id="profileActions"></div>
     </aside>
+    <div id="supportRail">
+      <section id="supportCard" aria-labelledby="supportTitle">
+        <h2 id="supportTitle">Развитие проекта</h2>
+        <p>«Кто на связи» — независимый проект. Общение здесь бесплатно для всех.</p>
+        <strong>Что в планах</strong>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h1M7 17.5h1"/></svg>Увеличить мощность серверов</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 4 2.5 6.5L19 13l-6.5 2.5L10 22l-2.5-6.5L1 13l6.5-2.5ZM19 2v6m-3-3h6"/></svg>Добавить новые функции чата</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg>Выпустить мобильное приложение</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM8 12l3 3 5-6"/></svg>Усилить защиту данных и повысить стабильность чата</li>
+        </ul>
+        <a href="https://www.donationalerts.com/r/mixakgb007" target="_blank" rel="noopener noreferrer nofollow">Поддержать проект <span aria-hidden="true">↗</span></a>
+        <small>Разовый перевод через DonationAlerts. Поддержка добровольная и не даёт привилегий в чате.</small>
+      </section>
+    </div>
+    <dialog id="supportDialog" aria-labelledby="supportTitle">
+      <form method="dialog"><button aria-label="Закрыть окно поддержки" autofocus>×</button></form>
+    </dialog>
     <nav class="phone" id="phoneTabs" aria-label="Основные разделы">
       <button data-view="chat" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11c0 5-4 9-9 9-1.6 0-3-.3-4.3-1L3 21l1.4-4.8A8 8 0 0 1 3 11c0-4.6 4-8 9-8s9 3.4 9 8Z"/><path d="M8 10h8m-8 4h5"/></svg>Чат<span hidden></span></button>
       <button data-view="dialogs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 2-2Z"/><path d="M10 17h6l5 4V9"/></svg>Диалоги<span hidden></span></button>
