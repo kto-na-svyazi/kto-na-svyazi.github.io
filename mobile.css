@@ -1,4 +1,14 @@
 .phone{display:none}
+#entryDocs .guideLinks{flex-basis:100%;padding-inline:10px}
+#entryDocs .guideLinks a,#entryDocs [data-invite],#room #inviteFriend{font-size:14px;color:#a22d25;text-decoration:none;padding:8px 0}
+#entryDocs .guideLinks a:hover{text-decoration:underline}
+#room #inviteFriend{background:none;border:none;text-align:left;padding:10px 6px;min-height:40px}
+#inviteDialog .introHead{padding:0;border:none}
+#inviteDialog h2{margin:0}
+#inviteDialog input{width:100%;font-size:16px}
+#inviteDialog .secureButtons{display:flex;flex-wrap:wrap;margin-top:14px}
+#inviteDialog .secureButtons button{flex:auto;width:auto;min-height:44px;margin:0}
+#inviteDialog [role=status]:empty{display:none}
 @media(max-width:760px){
   #entry{gap:10px}
   #entry h1{font-size:25px}
@@ -73,7 +83,7 @@
   #roomSheet #newRoom{text-align:center;margin-top:7px}
   #room aside{padding:0 12px}
   #room #listHeading{display:block;flex:none;font-size:21px;margin:0;padding:14px 4px}
-  #room:not([data-view=profile]) aside :is(.accountRow,#blacklist,#moderate,#profileActions),
+  #room:not([data-view=profile]) aside :is(.accountRow,#blacklist,#moderate,#profileActions,#inviteFriend),
   #room[data-view=profile] aside nav,#room:not([data-view=people]) #findPeople,
   #room aside nav>button[data-peer],#room #dmTab,#room[data-view=dialogs] #switcher{display:none}
   #room aside nav,#room #peers,#room #dialogs,#room #friends{flex:1 1 0;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;margin:0;min-height:0;max-height:none;white-space:normal}
