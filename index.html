@@ -7,7 +7,7 @@
   <title>Кто на связи · Чат 18+</title>
   <link rel="icon" href="/heart.svg">
   <link rel="stylesheet" href="/chat.css?v=video-note">
-  <script defer src="/chat-video3.js"></script>
+  <script defer src="/chat-signup-hint1.js"></script>
 </head>
 <body>
   <header><img src="/heart.svg" alt="" width="36" height="36">Кто на связи
@@ -39,8 +39,8 @@
     <div class="introHead"><h2 id="signupTitle">Регистрация</h2><button type="button" class="introClose" aria-label="Закрыть регистрацию">×</button></div>
     <p>Придумай ник, который не используешь в других местах. Возраст, город и фото можно не указывать.</p>
     <form id="signupPreview" autocomplete="off" method="dialog">
-        <label>Ник<input id="demoNick" required minlength="2" maxlength="24" autocomplete="off" pattern="[A-Za-z0-9_]{2,24}" title="От 2 до 24 символов: латинские буквы, цифры и нижнее подчёркивание" autocapitalize="none" spellcheck="false" placeholder="Например, pilot_27"></label>
-      <small>Ник: 2–24 символа, латинские буквы, цифры и знак «_».</small>
+        <label>Ник<input id="demoNick" required minlength="2" maxlength="24" autocomplete="off" pattern="[A-Za-z0-9_]{2,24}" title="Только латинские буквы, цифры и нижнее подчёркивание. Пробелы, кириллица и знаки вроде ! запрещены." autocapitalize="none" spellcheck="false" placeholder="Например, pilot_27"></label>
+      <small>Ник: 2–24 символа. Только латинские буквы, цифры и «_» — без пробелов и других знаков.</small>
       <label>Пароль<input id="demoPass" type="password" autocomplete="new-password" minlength="10" required placeholder="Не меньше 10 символов"></label>
       <label>Повтори пароль<input id="demoRepeat" type="password" autocomplete="new-password" required></label>
       <label class="demoCheck"><input id="demoAdult" type="checkbox" required>Мне есть 18 лет.</label>
