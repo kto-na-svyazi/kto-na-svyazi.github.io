@@ -7,7 +7,7 @@
   <title>Кто на связи · Чат 18+</title>
   <link rel="icon" href="/heart.svg">
   <link rel="stylesheet" href="/chat.css?v=video-note">
-  <script defer src="/chat-signup-hint1.js"></script>
+  <script defer src="/chat-push1.js"></script>
 </head>
 <body>
   <header><img src="/heart.svg" alt="" width="36" height="36">Кто на связи
@@ -199,6 +199,12 @@
       <label><input id="onlyFriends" type="checkbox">Принимать ЛС только от друзей</label>
       <label><input id="privatePhotos" type="checkbox">Показывать фото и аватар только друзьям</label>
       <p id="privacyNote" role="status"></p>
+      <h3>Уведомления</h3>
+      <p>Можно получать нейтральные уведомления, даже когда сайт закрыт. Текст защищённых ЛС в них не передаётся.</p>
+      <button type="button" id="pushEnable">Включить уведомления</button>
+      <p id="pushStatus" role="status"></p>
+      <label><input id="pushDirect" type="checkbox" checked disabled>Новые личные сообщения</label>
+      <label><input id="pushRooms" type="checkbox" checked disabled>Общий чат и комнаты</label>
       <div class="secureButtons"><button type="button" id="accountClose">Закрыть</button><button class="action" id="privacySave">Сохранить</button></div>
     </form>
   </dialog>
