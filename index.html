@@ -7,7 +7,7 @@
   <title>Кто на связи · Чат 18+</title>
   <link rel="icon" href="/heart.svg">
   <link rel="stylesheet" href="/chat.css?v=video-note">
-  <script defer src="/chat-push2.js"></script>
+  <script defer src="/chat-push3.js"></script>
 </head>
 <body>
   <header><img src="/heart.svg" alt="" width="36" height="36">Кто на связи
@@ -204,7 +204,11 @@
       <button type="button" id="pushEnable">Включить уведомления</button>
       <p id="pushStatus" role="status"></p>
       <label><input id="pushDirect" type="checkbox" checked disabled>Новые личные сообщения</label>
-      <label><input id="pushRooms" type="checkbox" checked disabled>Общий чат</label>
+      <label><input id="pushRequest" type="checkbox" checked disabled>Заявки в друзья</label>
+      <label><input id="pushAccept" type="checkbox" checked disabled>Принятие заявки в друзья</label>
+      <label><input id="pushChat" type="checkbox" checked disabled>Общий чат</label>
+      <label><input id="pushRooms" type="checkbox" disabled>Сообщения в комнатах, куда ты заходил</label>
+      <p>В уведомлениях о дружбе виден ник. Галочки сохраняются сразу на этом устройстве.</p>
       <div class="secureButtons"><button type="button" id="accountClose">Закрыть</button><button class="action" id="privacySave">Сохранить</button></div>
     </form>
   </dialog>
