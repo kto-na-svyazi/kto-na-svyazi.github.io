@@ -95,7 +95,6 @@
   #room .accountRow #myProfile{flex:none;gap:14px;margin-bottom:8px}
   #room #myProfile>span:last-child{display:block}
   #room #myProfile .avatar{width:56px;height:56px;font-size:22px;overflow:hidden}
-  #room .avatar canvas{position:absolute;inset:0}
   #staffDesk[open]{display:grid;grid-template-columns:1fr 1fr;max-width:calc(100vw - 20px);padding:12px;column-gap:6px;border-radius:18px}
   #staffDesk .deskHead{display:contents}
   #staffDesk #deskTitle{grid-column:1/-1;grid-row:1;align-self:center;padding-right:44px;font-size:18px;overflow-wrap:normal}
